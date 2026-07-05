@@ -38,6 +38,42 @@ activities = {
       "schedule": "Segundas, quartas e sextas, 14h - 15h",
       "max_participants": 30,
       "participants": ["john@mergington.edu", "olivia@mergington.edu"]
+   },
+   "Voleibol Escolar": {
+      "description": "Treine em equipe e participe de jogos amistosos de voleibol",
+      "schedule": "Segundas e quartas, 16h - 17h30",
+      "max_participants": 18,
+      "participants": ["lucas@mergington.edu"]
+   },
+   "Corrida de Rua": {
+      "description": "Melhore seu condicionamento físico com treinos de corrida e resistência",
+      "schedule": "Terças e quintas, 17h - 18h30",
+      "max_participants": 25,
+      "participants": ["isabela@mergington.edu"]
+   },
+   "Teatro Juvenil": {
+      "description": "Aprenda atuação, expressão corporal e participe de apresentações teatrais",
+      "schedule": "Quartas e sextas, 16h - 17h30",
+      "max_participants": 20,
+      "participants": ["mariana@mergington.edu"]
+   },
+   "Oficina de Música": {
+      "description": "Toque instrumentos, cante e desenvolva habilidades musicais coletivas",
+      "schedule": "Segundas e quintas, 16h - 17h30",
+      "max_participants": 20,
+      "participants": ["gabriel@mergington.edu"]
+   },
+   "Clube de Ciências": {
+      "description": "Explorar projetos científicos, experimentos e feiras de ciências",
+      "schedule": "Terças e sextas, 15h30 - 17h",
+      "max_participants": 20,
+      "participants": ["ana@mergington.edu"]
+   },
+   "Clube de Leitura": {
+      "description": "Discuta livros, autores e desenvolva pensamento crítico em grupo",
+      "schedule": "Quintas, 15h30 - 17h",
+      "max_participants": 20,
+      "participants": ["beatriz@mergington.edu"]
    }
 }
 
@@ -53,14 +89,19 @@ def get_activities():
 
 
 @app.post("/activities/{activity_name}/signup")
-def signup_for_activity(activity_name: str, email: str):
+def signup_for_activity(activity_name: str, email: str):    
     """Sign up a student for an activity"""
     # Validate activity exists
     if activity_name not in activities:
         raise HTTPException(status_code=404, detail="Atividade não encontrada")
 
-    # Get the specificy activity
+    # Get the specific activity
     activity = activities[activity_name]
+
+    # Prevent duplicate signups
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400,
+                            detail="Estudante já inscrito nesta atividade")
 
     # Add student
     activity["participants"].append(email)
